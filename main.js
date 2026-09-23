@@ -170,7 +170,29 @@ const allImages = [
   'img/export/img_169.png',
   'img/export/img_170.png',
   'img/export/img_171.png',
-  'img/export/img_172.png'
+  'img/export/img_172.png',
+  'img/export/img_173.png',
+  'img/export/img_174.png',
+  'img/export/img_175.png',
+  'img/export/img_176.png',
+  'img/export/img_177.png',
+  'img/export/img_178.png',
+  'img/export/img_179.png',
+  'img/export/img_180.png',
+  'img/export/img_181.png',
+  'img/export/img_182.png',
+  'img/export/img_183.png',
+  'img/export/img_184.png',
+  'img/export/img_185.png',
+  'img/export/img_186.png',
+  'img/export/img_187.png',
+  'img/export/img_188.png',
+  'img/export/img_189.png',
+  'img/export/img_190.png',
+  'img/export/img_191.png',
+  'img/export/img_192.png',
+  'img/export/img_193.png',
+  'img/export/img_194.png'
 ];
 
 // Shuffle the rest
