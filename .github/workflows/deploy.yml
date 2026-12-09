@@ -1,0 +1,78 @@
+# Builds the site (optimizing every image) and publishes it to GitHub Pages.
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Let an in-progress deploy finish rather than cancelling it halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Encoded images are cached between runs, so only new or changed images are
+      # processed. The first run encodes every image at every size: about 6
+      # minutes on a 14-core Mac, so expect roughly 35–50 minutes on GitHub's
+      # 4-core runner. Later runs take seconds. The build prunes unused files,
+      # so the cache doesn't grow.
+      - name: Restore processed images
+        id: restore
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache/images
+          key: images-${{ hashFiles('photos/**', 'photos.config.json', 'scripts/build.mjs') }}
+          restore-keys: images-
+
+      - name: Build
+        id: build
+        run: npm run build
+
+      # Saved straight after the build, even if it or a later step fails, so a
+      # long encode is never lost. Each image's cache entry is written only once
+      # all of its files are encoded, so an interrupted build leaves nothing
+      # half-done to reuse. A failed build saves under its own key: cache keys
+      # can't be overwritten, and a partial cache under the real key would
+      # leave every later run re-encoding the gap. The next run restores it
+      # (it matches "images-") and finishes the job.
+      - name: Save processed images
+        if: always() && steps.restore.outputs.cache-hit != 'true' && hashFiles('.cache/images/**') != ''
+        uses: actions/cache/save@v6
+        with:
+          path: .cache/images
+          key: ${{ steps.build.outcome == 'success' && steps.restore.outputs.cache-primary-key || format('images-partial-{0}-{1}', github.run_id, github.run_attempt) }}
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

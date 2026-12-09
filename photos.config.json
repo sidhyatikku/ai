@@ -1,0 +1,10 @@
+{
+  "first": "img_96.png",
+  "shuffle": true,
+  "hidden": [],
+  "images": {
+    "widths": [320, 640, 800, 1200, 1600, 2048, 2560, 3072],
+    "avif": { "quality": 60, "effort": 4, "bitdepth": 10 },
+    "webp": { "quality": 85, "effort": 4 }
+  }
+}

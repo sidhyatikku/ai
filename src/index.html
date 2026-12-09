@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI by Sidhya Tikku</title>
+    <!-- Dark browser chrome on phones (address bar, overscroll) -->
+    <meta name="theme-color" content="#000000">
+
+    <!-- Self-hosted, trimmed fonts: one weight of Plex Mono (10 KB) and only the ↗ ‹ icons (1.5 KB) -->
+    <link rel="preload" href="fonts/ibm-plex-mono-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/material-symbols-subset.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- build:css -->
+
+    <link rel="shortcut icon" href="img/favicon/favicon.ico">
+    <!-- Primary Meta Tags -->
+        <meta name="title" content="AI by Sidhya Tikku" />
+        <meta name="author" content="Sidhya Tikku">
+        <meta name="robots" content="index, follow">
+        <meta name="description" content="Sidhya Tikku is an award-winning NYC-based Creative Technologist. He graduated from Parsons School of Design with a degree in Communication Design and also attended Cornell Tech. He likes to be the bridge that connects technical side with the creative side. His work often involves Product Design, Product Management, Photography, and Design research." />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://ai.sidhyatikku.com" />
+        <meta property="og:title" content="AI by Sidhya Tikku" />
+        <meta property="og:description" content="Sidhya Tikku is an award-winning NYC-based Creative Technologist. He graduated from Parsons School of Design with a degree in Communication Design and also attended Cornell Tech. He likes to be the bridge that connects technical side with the creative side. His work often involves Product Design, Product Management, Photography, and Design research." />
+        <meta property="og:image" content="https://ai.sidhyatikku.com/img/main2.jpg" />
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://ai.sidhyatikku.com" />
+        <meta property="twitter:title" content="AI by Sidhya Tikku" />
+        <meta property="twitter:description" content="Sidhya Tikku is an award-winning NYC-based Creative Technologist. He graduated from Parsons School of Design with a degree in Communication Design and also attended Cornell Tech. He likes to be the bridge that connects technical side with the creative side. His work often involves Product Design, Product Management, Photography, and Design research." />
+        <meta property="twitter:image" content="https://ai.sidhyatikku.com/img/main2.jpg" />
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-K698KSCEP1"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-K698KSCEP1');
+        </script>
+
+        <!-- Microsoft Clarity: calls queue immediately; the recorder script itself
+             loads after the page (and first image) finish, so on phones it never
+             competes with the image for bandwidth. -->
+        <script type="text/javascript">
+          (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            function load(){
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            }
+            if (l.readyState === "complete") load();
+            else c.addEventListener("load", function(){ setTimeout(load, 0); });
+          })(window, document, "clarity", "script", "xjfnli2tqm");
+        </script>
+  </head>
+  <body>
+
+    <div class="image_gallery_click">
+      <!-- build:hero -->
+    </div>
+    <div class="grid-view" id="gridView"></div>
+    <button type="button" class="back-button" id="backButton" aria-label="Back to gallery" hidden>
+      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+    </button>
+
+    <div class="header_main">
+      <a href="#" class="flex_child">AI by <br>Sidhya Tikku</a>
+      <a href="#" id="galleryLink" class="flex_child">Gallery</a>
+      <div class="timer" id="flex_child">
+        NYC // <span id="nycTime"></span><br>
+        DEL // <span id="delTime"></span><br>
+        PAR // <span id="parTime"></span><br>
+        DXB // <span id="dxbTime"></span><br>
+        TOK // <span id="tokTime"></span>
+      </div>
+      <div class="flex_child"></div>
+      <div class="flex_child"></div>
+      <div class="flex_child"></div>
+      <a href="https://sidhyatikku.com" id="websiteLinkDesktop">Website<span class="material-symbols-outlined">north_east</span></a>
+    </div>
+
+    <div class="header_main_mobile">
+      <div class="header_main_mobile_left">
+        <a href="#" class="flex_child">AI by <br>Sidhya Tikku</a>
+        <div class="flex_child">&nbsp;</div>
+        <a href="#" id="galleryLink" class="flex_child">Gallery</a>
+        <div class="flex_child">&nbsp;</div>
+        <a href="https://sidhyatikku.com" id="websiteLinkMobile">Website<span class="material-symbols-outlined">north_east</span></a>
+      </div>
+      <div class="header_main_mobile_right">
+        <div class="timer" id="flex_child">
+          NYC // <span id="nycTime2"></span><br>
+          DEL // <span id="delTime2"></span><br>
+          PAR // <span id="parTime2"></span><br>
+          DXB // <span id="dxbTime2"></span><br>
+          TOK // <span id="tokTime2"></span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- build:data -->
+    <!-- build:js -->
+  </body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>
+      // Images used to live at /img/export/img_N.png (and could be linked or
+      // indexed). Send people who follow such a link to that image in the
+      // gallery; anything else that was under /img/export/ goes home.
+      (function (p) {
+        var m = p.match(/^\/img\/export\/(img_\d+)\.png$/i);
+        if (m) location.replace('/#photo=' + m[1].toLowerCase());
+        else if (/^\/img\/export\//i.test(p)) location.replace('/');
+      })(location.pathname);
+    </script>
+    <meta name="theme-color" content="#000000">
+    <!-- Served for any missing path (e.g. /a/b/c), so asset URLs are root-relative.
+         Same self-hosted Plex Mono 300 as the gallery. -->
+    <link rel="preload" href="/fonts/ibm-plex-mono-300-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <style>
+      @font-face {
+        font-family: 'IBM Plex Mono';
+        font-style: normal;
+        font-weight: 300;
+        font-display: swap;
+        src: url(/fonts/ibm-plex-mono-300-latin.woff2) format('woff2');
+      }
+    </style>
+    <link rel="shortcut icon" href="/img/favicon/favicon.png">
+    <!-- Primary Meta Tags -->
+        <meta name="title" content="AI by Sidhya Tikku" />
+        <meta name="author" content="Sidhya Tikku">
+        <meta name="robots" content="index, follow">
+        <meta name="description" content="Sidhya Tikku is an award-winning NYC-based Creative Technologist. He graduated from Parsons School of Design with a degree in Communication Design and also attended Cornell Tech. He likes to be the bridge that connects technical side with the creative side. His work often involves Product Design, Product Management, Photography, and Design research." />
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://ai.sidhyatikku.com" />
+        <meta property="og:title" content="AI by Sidhya Tikku" />
+        <meta property="og:description" content="Sidhya Tikku is an award-winning NYC-based Creative Technologist. He graduated from Parsons School of Design with a degree in Communication Design and also attended Cornell Tech. He likes to be the bridge that connects technical side with the creative side. His work often involves Product Design, Product Management, Photography, and Design research." />
+        <meta property="og:image" content="https://ai.sidhyatikku.com/img/main2.jpg" />
+
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://ai.sidhyatikku.com" />
+        <meta property="twitter:title" content="AI by Sidhya Tikku" />
+        <meta property="twitter:description" content="Sidhya Tikku is an award-winning NYC-based Creative Technologist. He graduated from Parsons School of Design with a degree in Communication Design and also attended Cornell Tech. He likes to be the bridge that connects technical side with the creative side. His work often involves Product Design, Product Management, Photography, and Design research." />
+        <meta property="twitter:image" content="https://ai.sidhyatikku.com/img/main2.jpg" />
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-K698KSCEP1"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-K698KSCEP1');
+        </script>
+
+    <title>404 Page not Found | AI by Sidhya Tikku</title>
+  </head>
+  <body>
+
+    <style>
+
+    html {
+      font-family: "IBM Plex Mono", ui-monospace,monospace;
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: #ababab;
+      margin-left: 4vw;
+      margin-right: 4vw;
+      height: 100%;
+      background-color: #000000;
+      color-scheme: dark;
+    }
+
+  /*  body {
+      position: relative;
+      height: 100%;
+    } */
+
+    a {
+      color: #ffffff;
+    }
+
+    .poem_main {
+      margin: auto;
+      margin-top: 30vh;
+      display: block;
+      width: fit-content;
+    }
+
+  /*  .poem_body_text::first-letter {
+      margin-left: -8px;
+    } */
+
+    @media only screen and (max-height: 900px) and (orientation: portrait) {
+      html {
+        font-size: 0.6rem;
+      }
+    }
+
+
+    </style>
+
+    <div class="poem_main">
+      <div class="poem_body">
+        <div class="poem_body_text" style="text-align:start;">
+          All that is gold does not glitter,<br>
+          Not all those who wander are lost<br>
+          The old that is strong does not wither,<br>
+          Deep roots are not reached by the frost.<br><br><br>
+
+          From the ashes a fire shall be woken,<br>
+          A light from the shadows shall spring;<br>
+          Renewed shall be blade that was broken,<br>
+          The crownless again shall be king.<br><br>
+          </div>
+      </div>
+      <div class="poem_auth" style="text-align:end;">&mdash; J.R.R. Tolkien</div>
+      <div class="head_body" style="text-align:center; margin-top:20vh;"> Yikes. You have ventured too far.<br><br></div>
+      <a href="/" style="display: block; text-align:center;">Get Home</a>
+    </div>
+  </body>
+</html>

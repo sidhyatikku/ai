@@ -1,0 +1,357 @@
+/* Inlined into index.html by the build, so font URLs are relative to the page.
+   Self-hosted subsets (were two render-blocking Google Fonts @imports that pulled
+   14 Plex weights and the entire Material Symbols font for a single icon). */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url(fonts/ibm-plex-mono-300-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Material Symbols Outlined, subset to just "chevron_left" + "north_east" at
+   opsz 24 / wght 200 / FILL 0 / GRAD -25. To add an icon, re-download with
+   &icon_names=<alphabetical,comma,list> (see README). */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 200;
+  font-display: block;
+  src: url(fonts/material-symbols-subset.woff2) format('woff2');
+}
+
+html {
+  font-family: "IBM Plex Mono", ui-monospace,monospace;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: #ababab;
+  margin-left: 4vw;
+  margin-right: 4vw;
+  height: 100%;
+  background-color: #000000;
+  color-scheme: dark; /* dark scrollbars, overscroll and form controls */
+}
+
+body {
+  height: 90%;
+  overflow: hidden;
+  margin-bottom: 15vh;
+  position: relative;
+}
+
+a {
+  color: #ababab;
+  text-decoration: none;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined';
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 200,
+    'GRAD' -25,
+    'opsz' 24;
+    font-size: 1.25rem;
+    vertical-align: bottom; /* Adjust the vertical alignment */
+}
+
+.header_main {
+  width: 15vw;
+  height: 100%;
+  margin-top: 5vh;
+  display: flex;
+  flex-direction: column-reverse;
+  text-align: start;
+  z-index: -10;
+}
+
+.header_main_mobile {
+  display: none;
+}
+
+.grid-view {
+  display: none;
+  position: absolute;
+  top: 0; /* Align grid-view with the top of the viewport */
+  left: 0; /* Align grid-view with the left of the viewport */
+  right: 0; /* Align grid-view with the right of the viewport */
+  bottom: 0; /* Align grid-view with the bottom of the viewport */
+  z-index: 50;
+  overflow-y: auto; /* Enable vertical scrolling */
+  grid-template-columns: repeat(auto-fit, minmax(20vw, 1fr));
+  gap: 20px;
+  padding: 1rem; /* Add padding for better layout */
+  box-sizing: border-box; /* Ensure padding does not affect the width and height */
+  margin-left: 5vw;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  align-items: center;
+
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
+}
+
+/* Each thumbnail is a button that opens the image full view. The <img> inside
+   keeps pointer-events: none, so it still can't be dragged or saved. */
+.grid-item {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grid-item:focus-visible {
+  outline: 1px solid #ababab;
+  outline-offset: 4px;
+}
+
+.grid-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-touch-callout: none;
+}
+
+/* ‹ back to the gallery, shown only while a gallery image is open full view.
+   Sits in the page's left text column, at the header's top margin. */
+.back-button {
+  position: fixed;
+  top: 5vh;
+  left: 4vw;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; /* comfortable tap target */
+  height: 44px;
+  /* Offset the 44px box so the chevron's ink lines up with the left edge of
+     the nav text and the top edge of the photo area (both measured). */
+  margin: -19px 0 0 -10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ababab;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button[hidden] {
+  display: none;
+}
+
+.back-button .material-symbols-outlined {
+  font-size: 2rem;
+  vertical-align: middle;
+}
+
+.back-button:focus-visible {
+  outline: 1px solid #ababab;
+}
+
+/* Portrait layouts let the photo span the full width, so tall photos would sit
+   right under ‹. The full view keeps a band above the photo for it, and ends
+   the stage above the 6-line nav so that band doesn't push the tallest images
+   (about 3:5) down onto "Website" on 360–393px-wide phones. */
+@media (orientation: portrait) {
+  .photo-view .image_gallery_click {
+    padding-top: 40px;
+    box-sizing: border-box;
+    height: min(90%, calc(100% - 8em - 1rem));
+  }
+}
+
+.grid-view::-webkit-scrollbar {
+  width: 0; /* Remove scrollbar width */
+  height: 0; /* Remove scrollbar height */
+}
+
+.flex_child {
+  flex-grow: 0.1;
+  display: flex;
+  align-items: flex-end;
+}
+
+.image_gallery_click {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  z-index: 50;
+  margin-left: 4vw;
+  margin-right: 4vw;
+  -webkit-user-select: none; /* Safari */
+  -ms-user-select: none; /* IE 10 and IE 11 */
+  user-select: none; /* Standard syntax */
+}
+
+/* The first photo ships inside a <picture> (AVIF + WebP); let its <img> lay out
+   as if the wrapper weren't there. */
+.image_gallery_click picture {
+  display: contents;
+}
+
+.gallery {
+  height: 100%;
+  width: 100%;
+  /* contain (not scale-down): with srcset the browser reports a smaller natural
+     size, so scale-down would shrink photos. Every photo is larger than the box,
+     so this looks identical to before. */
+  object-fit: contain;
+  pointer-events: none;
+  /* Blurry preview of the first photo, painted in exactly the photo's footprint
+     until the real image arrives. */
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  transition: opacity 0.3s ease;
+}
+
+/* Only shown if the next photo takes more than 250ms (slow mobile networks). */
+.image_gallery_click.is-loading .gallery:not(.placeholder) {
+  opacity: 0.55;
+  transition-delay: 0.25s;
+}
+
+/* Landscape: the nav is a text column on the left, 14 characters at its widest.
+   Keep photos clear of it and inside the page's right margin (wide photos ran
+   under the clocks on iPads and 14–16" MacBooks, and past the right margin).
+   Where photos already fit, these paddings change nothing. */
+@media only screen and (orientation: landscape) {
+  .header_main {
+    width: max(15vw, 14ch); /* landscape phones: one line per clock */
+  }
+
+  .image_gallery_click {
+    box-sizing: border-box;
+    padding-left: max(4vw, calc(14ch + 1rem - 4vw));
+    padding-right: 4vw;
+  }
+}
+
+/* desktop small */
+@media only screen and (max-width: 1500px) and (orientation: landscape) {
+  .image_gallery_click {
+    width: 90%;
+    margin-left: 8vw;
+    margin-right: 8vw;
+    padding-left: max(0px, calc(14ch + 1rem - 8vw));
+    padding-right: 0;
+  }
+
+}
+
+/* iphone se */
+@media only screen and (max-height: 700px) and (orientation: portrait) {
+  .header_main {
+    display: none;
+  }
+
+  .header_main_mobile {
+    display: flex !important;
+    width: auto;
+    height: 100%;
+    margin-top: 5vh;
+    flex-direction: row;
+    text-align: start;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .header_main_mobile_left {
+    display: flex;
+    flex-direction: column-reverse;
+    position: relative;
+    z-index: 100;
+  }
+
+  .image_gallery_click {
+    margin: 0;
+    height: min(80%, calc(100% - 8em - 1rem)); /* end above the 6-line nav */
+    z-index: 50;
+  }
+
+  .grid-view {
+    overflow: scroll;
+    height: 80%;
+    margin: 0;
+  }
+
+  .header_main_mobile_right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+}
+
+/* iphone 12 pro */
+@media only screen and (min-height:701px) and (orientation: portrait){
+  .header_main {
+    display: none;
+  }
+
+  .header_main_mobile {
+    display: flex !important;
+    width: auto;
+    height: 100%;
+    margin-top: 5vh;
+    flex-direction: row;
+    text-align: start;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .header_main_mobile_left {
+    display: flex;
+    flex-direction: column-reverse;
+    position: relative;
+    z-index: 100;
+  }
+
+  .image_gallery_click {
+    margin: 0;
+    height: 90%;
+    z-index: 50;
+  }
+
+  .grid-view {
+    overflow: scroll;
+    height: 80%;
+    margin: 0;
+  }
+
+  .header_main_mobile_right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+/* Tablets in portrait: tall photos fill the stage's height there, so end the
+   stage above the nav block (6 lines) rather than under "Website". Taller
+   phones are narrower, so their photos never reach it and keep their layout. */
+@media only screen and (min-height: 701px) and (orientation: portrait) and (min-aspect-ratio: 3/5) {
+  .image_gallery_click {
+    height: min(90%, calc(100% - 8em - 1rem));
+  }
+}
