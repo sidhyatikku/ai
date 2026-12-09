@@ -59,13 +59,17 @@
   </head>
   <body>
 
-    <div class="image_gallery_click">
-      <!-- build:hero -->
-    </div>
-    <div class="grid-view" id="gridView"></div>
-    <button type="button" class="back-button" id="backButton" aria-label="Back to gallery" hidden>
-      <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
-    </button>
+    <!-- The gallery is the page's main content (a landmark for screen readers).
+         Everything inside is positioned, so <main> itself takes up no space. -->
+    <main aria-label="AI image gallery">
+      <div class="image_gallery_click">
+        <!-- build:hero -->
+      </div>
+      <div class="grid-view" id="gridView"></div>
+      <button type="button" class="back-button" id="backButton" aria-label="Back to gallery" hidden>
+        <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+      </button>
+    </main>
 
     <div class="header_main">
       <a href="#" class="flex_child">AI by <br>Sidhya Tikku</a>

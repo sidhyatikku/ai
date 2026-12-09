@@ -232,6 +232,13 @@ a {
   transition-delay: 0.25s;
 }
 
+/* The clocks are filled in by script after the first paint. Reserve their width
+   ("1601hrs" is 7 characters) so the nav doesn't shift when they appear. */
+.timer span {
+  display: inline-block;
+  min-width: 7ch;
+}
+
 /* Landscape: the nav is a text column on the left, 14 characters at its widest.
    Keep photos clear of it and inside the page's right margin (wide photos ran
    under the clocks on iPads and 14–16" MacBooks, and past the right margin).

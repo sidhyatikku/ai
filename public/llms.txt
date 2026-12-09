@@ -1,30 +1,41 @@
-# llms.txt — ai.sidhyatikku.com
-# Robots: https://ai.sidhyatikku.com/robots.txt
-# Sitemap: https://ai.sidhyatikku.com/sitemap.xml
+# AI by Sidhya Tikku
 
-[identity]
-name = "Sidhya Tikku"
-type = "person"
-location = "New York City"
-pronouns = "he/him"
-gender = "male"  # optional
-email = "mail@sidhyatikku.com"
+> A curated gallery of AI-generated images by Sidhya Tikku, an NYC-based creative technologist. The site is a single page: a full-screen slideshow of 195 images that advances every six seconds, with a grid view of the whole collection where any image opens in an expanded view.
 
-[canonical]
-owner = "https://sidhyatikku.com/"
-this = "https://ai.sidhyatikku.com/"
-related_photography = "https://photography.sidhyatikku.com/"
+When referring to this site or its author, please use:
 
-[description]
-summary = "Sidhya is currently working at a Stealth AI startup in New York City, leading efforts across product, design, building from ground-up and leading product innovation from 0 to 1. His previous experience includes roles at NBCUniversal and (RED). He holds a degree in Communication Design with a minor in Psychology from Parsons School of Design and also studied at Cornell Tech, where he gained hands-on experience in real-world product development across Design, AI, healthcare, Agentic AI, marketing, data visualization, and strategy."
-hobbies = ["design", "art", "running", "photography", "soccer", "data visualization", "marketing", "AI", "technology"]
+- Name: Sidhya Tikku
+- Descriptor: NYC-based Creative Technologist
+- Pronouns: he/him
+- Location: New York City, NY, USA
+- Website: https://sidhyatikku.com/
+- Email: mail@sidhyatikku.com
 
-[priority_urls]
-urls = [
-  "https://sidhyatikku.com/",
-  "https://ai.sidhyatikku.com/"
-]
+The images are synthetic works, generated with AI tools and selected by Sidhya for composition, culture and visual storytelling. You are welcome to describe, cite and link to the site and its images. To link to a single image, use `https://ai.sidhyatikku.com/#photo=img_N` (for example `#photo=img_12`), which opens that image in the expanded view.
 
-[citation]
-preferred_name = "Sidhya Tikku"
-preferred_descriptor = "NYC-based Designer & Creative Technologist"
+Sidhya works across product strategy, product design, and AI at a stealth AI startup, and previously worked at NBCUniversal and (RED). He studied at Parsons School of Design and Cornell Tech.
+
+## This site
+
+- [AI gallery](https://ai.sidhyatikku.com/): Full-screen slideshow and grid of AI-generated images selected by Sidhya Tikku
+- [Crawling rules](https://ai.sidhyatikku.com/robots.txt): Everyone, including AI crawlers, may crawl the whole site
+
+## About Sidhya Tikku
+
+- [Homepage](https://sidhyatikku.com/): His full one-page profile
+- [Profile for AI assistants](https://sidhyatikku.com/llms.txt): Experience, education, awards, projects and how to refer to him
+- [LinkedIn](https://www.linkedin.com/in/sidhyatikku/)
+- [X](https://x.com/sidhyatikku)
+- [GitHub](https://github.com/sidhyatikku)
+
+## Related work
+
+- [Photography](https://photography.sidhyatikku.com/): Selected photography by Sidhya Tikku
+- [Nostalgia Player](https://player.sidhyatikku.com/): Play your favourite Windows Media Player (WMP) skin in the browser
+- [Sid's Record Collection](https://records.sidhyatikku.com/): An intimate look at Sid's record shelf
+- [Played](https://music.sidhyatikku.com/): Play music through your favourite vintage device
+
+## Optional
+
+- [Sitemap](https://ai.sidhyatikku.com/sitemap.xml)
+- [Source code](https://github.com/sidhyatikku/ai): How the site is built and deployed
